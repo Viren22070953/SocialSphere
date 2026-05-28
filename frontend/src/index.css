@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #14131e;
+  background: #f8f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --sphere-primary: #7357ff;
+  --sphere-pink: #fa4ca0;
+  --sphere-cyan: #36d8e6;
+}
+
+:root.dark {
+  color: #f4f4f7;
+  background: #08080f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(115, 87, 255, 0.12), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(250, 76, 160, 0.09), transparent 25rem),
+    #f8f7fb;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 8% 15%, rgba(115, 87, 255, 0.2), transparent 28rem),
+    radial-gradient(circle at 90% 4%, rgba(250, 76, 160, 0.12), transparent 24rem),
+    #08080f;
+}
+
+button,
+a,
+input,
+textarea {
+  transition: all 180ms ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(115, 87, 255, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(115, 87, 255, 0.35);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #7357ff, #fa4ca0 56%, #36d8e6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sphere-gradient {
+  background: linear-gradient(110deg, #7357ff 2%, #fa4ca0 60%, #ff9e56);
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass-panel {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(18, 18, 28, 0.78);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-in {
+  animation: float-in 360ms ease both;
+}
